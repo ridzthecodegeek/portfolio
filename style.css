@@ -1166,3 +1166,134 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   MOBILE & TABLET RESPONSIVENESS (ALL 6 PAGES)
+   ========================================================= */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Always show carousel arrows on touchscreens (no hover on mobile) */
+@media (hover: none) {
+    .auto-slider .slider-arrow {
+        opacity: 0.85;
+    }
+}
+
+/* Tablet Breakpoint (<= 992px) */
+@media (max-width: 992px) {
+    section {
+        padding: 4rem 5%;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        gap: 2.8rem;
+        padding-top: 3rem;
+    }
+
+    .home-img img {
+        width: min(26rem, 70vw);
+        height: min(26rem, 70vw);
+    }
+
+    .home-content .social-icons,
+    .home-content>div[style*="display: flex"] {
+        justify-content: center;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Phone Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+    header {
+        padding: 1.4rem 5%;
+    }
+
+    .breadcrumb-bar {
+        padding: 1rem 5%;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        font-size: 1.25rem;
+    }
+
+    /* Stack all 2-column, 3-column, and 4-column grids cleanly */
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .projects-grid,
+    .timeline-item .card .grid-2 {
+        grid-template-columns: 1fr !important;
+        gap: 1.8rem;
+    }
+
+    /* Prevent wide SVG banners from overflowing cards */
+    .project-banner svg {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Wrap filter buttons neatly on Projects page */
+    .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .filter-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 1.35rem;
+        padding: 0.9rem 1.4rem;
+    }
+
+    /* Fit Case Study Modal inside mobile viewport */
+    .modal-box {
+        width: 92% !important;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 2.2rem 1.8rem !important;
+    }
+
+    /* Keep theme toast notification inside screen edges */
+    .toast {
+        left: 1.6rem;
+        right: 1.6rem;
+        bottom: 1.6rem;
+        justify-content: center;
+    }
+
+    footer {
+        padding: 2rem 5%;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 2.8rem;
+    }
+
+    .home-content h1 {
+        font-size: 3.2rem;
+    }
+
+    .stat-card .stat-number {
+        font-size: 2.2rem;
+        white-space: normal;
+    }
+
+    .card {
+        padding: 1.8rem;
+    }
+}

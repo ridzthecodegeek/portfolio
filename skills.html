@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Ridzuan | Technical &amp; HCI Skills</title>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <header>
+        <a href="index.html" class="logo" title="Back to Home">
+            <div class="ar-badge">
+                <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 31L15.5 9H19.5L23 18.5" stroke="#b7764b" stroke-width="3.2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M10.5 23.5H19.5" stroke="#b7764b" stroke-width="3" stroke-linecap="round" />
+                    <path d="M22 31V9H29.5C32.5 9 34.5 11 34.5 14C34.5 17 32.5 19 29.5 19H22" stroke="currentColor"
+                        stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M28.5 19L34.5 31" stroke="#b7764b" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">RIDZUAN</span>
+                <span class="brand-sub">UTeM • CS</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="skills.html" class="active">Skills</a>
+            <a href="projects.html">Projects</a>
+            <a href="education.html">Education</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="theme-btn" id="theme-toggle" title="Switch Light/Dark Theme" aria-label="Switch Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <i class="fas fa-bars" id="menu-icon"></i>
+        </div>
+    </header>
+
+    <div class="breadcrumb-bar">
+        <div class="breadcrumb-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <span>/</span>
+            <span class="breadcrumb-current">Skills</span>
+        </div>
+        <span>03 / CAPABILITIES</span>
+    </div>
+
+    <section>
+        <div class="page-header">
+            <div class="page-tag"><i class="fas fa-code"></i> Technical Stack</div>
+            <h1 class="page-title">Skills &amp; <span>Competencies</span></h1>
+            <p class="page-subtitle">
+                Filter across domains to inspect the frameworks, programming languages, security utilities, and HCI
+                design practices applied across my projects.
+            </p>
+        </div>
+
+        <!-- Interactive Category Switcher -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-skill-tab="all"><i class="fas fa-th-large"></i> All Domains</button>
+            <button class="filter-btn" data-skill-tab="panel-web"><i class="fas fa-globe"></i> Web &amp;
+                Databases</button>
+            <button class="filter-btn" data-skill-tab="panel-mobile"><i class="fas fa-mobile-alt"></i> Mobile &amp;
+                HCI</button>
+            <button class="filter-btn" data-skill-tab="panel-sec"><i class="fas fa-lock"></i> Security &amp;
+                Linux</button>
+        </div>
+
+        <div class="grid-3 skill-panel" id="panel-web" style="margin-bottom: 2.6rem;">
+            <div class="card">
+                <div class="card-icon"><i class="fab fa-react"></i></div>
+                <h3>Frontend &amp; Web Engineering</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>HTML5 / CSS3 / Tailwind CSS</span><span>90%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Next.js &amp; React</span><span>85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>TypeScript &amp; JavaScript</span><span>82%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 82%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-database"></i></div>
+                <h3>Backend &amp; Relational Data</h3>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Supabase &amp; PostgreSQL</span><span>86%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 86%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>ERD Modeling &amp; SQL Queries</span><span>88%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 88%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header"><span>Git &amp; GitHub Collaboration</span><span>85%</span></div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2 skill-panel" id="panel-mobile" style="margin-bottom: 2.6rem;">
+            <div class="card">
+                <div class="card-icon"><i class="fab fa-android"></i></div>
+                <h3>Android Mobile Development</h3>
+                <p style="margin-bottom: 1.5rem;">Building multi-screen native Android apps with clean layouts, explicit
+                    intents, and notification channels.</p>
+                <div class="badge-row">
+                    <span class="badge">Kotlin</span>
+                    <span class="badge">Android Studio</span>
+                    <span class="badge">XML UI Layouts</span>
+                    <span class="badge">REST / Calendar APIs</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                <h3>Human-Computer Interaction (HCI)</h3>
+                <p style="margin-bottom: 1.5rem;">Applying Norman's design principles, cognitive load reduction,
+                    wireframing, and usability evaluation.</p>
+                <div class="badge-row">
+                    <span class="badge">Figma Wireframing</span>
+                    <span class="badge">Visibility &amp; Feedback</span>
+                    <span class="badge">Information Architecture</span>
+                    <span class="badge">Responsive Design</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2 skill-panel" id="panel-sec">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-terminal"></i></div>
+                <h3>Linux Administration &amp; Networking</h3>
+                <p style="margin-bottom: 1.5rem;">Hardening Linux environments, configuring jailed OpenSSH SFTP servers,
+                    UFW firewalls, and Apache HTTPS/TLS.</p>
+                <div class="badge-row">
+                    <span class="badge">Kali Linux</span>
+                    <span class="badge">OpenSSH / SFTP</span>
+                    <span class="badge">Apache TLS</span>
+                    <span class="badge">UFW Firewall</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-key"></i></div>
+                <h3>Cryptography &amp; Data Analysis</h3>
+                <p style="margin-bottom: 1.5rem;">Implementing classical encryption/decryption algorithms in Python 3
+                    and statistical modeling in RStudio.</p>
+                <div class="badge-row">
+                    <span class="badge">Python 3</span>
+                    <span class="badge">Cipher Algorithms</span>
+                    <span class="badge">RStudio</span>
+                    <span class="badge">Database Security</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>&copy; 2026 Ahmad Ridzuan Ahmad Faizol • FTMK, UTeM</span>
+        <span>Page 3 of 6 • Skills &amp; Competencies</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -696,6 +696,25 @@ span {
     border-color: var(--accent);
 }
 
+.form-control.invalid {
+    border-color: #ef4444;
+}
+
+.form-control.valid {
+    border-color: #22c55e;
+}
+
+.field-error {
+    display: block;
+    color: #ef4444;
+    font-size: 1.25rem;
+    margin-top: 0;
+}
+
+.field-error:not(:empty) {
+    margin-top: 0.5rem;
+}
+
 /* Toast Notification (Immediate Feedback) */
 .toast {
     position: fixed;

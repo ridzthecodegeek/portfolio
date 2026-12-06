@@ -179,10 +179,116 @@ function copyText(text, label) {
     });
 }
 
-// Show confirmation toast after FormSubmit redirects back to contact.html
+// Contact Form Validation, Confirmation Modal & Submission Feedback (contact.html)
 if (window.location.search.includes("submitted=true")) {
     showToast("Message sent! Thank you for reaching out.");
     window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const subjectInput = document.getElementById("subject");
+    const messageInput = document.getElementById("message");
+
+    const confirmModal = document.getElementById("confirm-modal");
+    const closeConfirmBtn = document.getElementById("close-confirm-modal");
+    const editDetailsBtn = document.getElementById("edit-details-btn");
+    const confirmSendBtn = document.getElementById("confirm-send-btn");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+    function setFieldState(input, errorId, errorMsg) {
+        const errorEl = document.getElementById(errorId);
+        if (errorMsg) {
+            input.classList.add("invalid");
+            input.classList.remove("valid");
+            if (errorEl) errorEl.textContent = errorMsg;
+            return false;
+        } else {
+            input.classList.remove("invalid");
+            input.classList.add("valid");
+            if (errorEl) errorEl.textContent = "";
+            return true;
+        }
+    }
+
+    function validateName() {
+        const val = nameInput.value.trim();
+        if (!val) return setFieldState(nameInput, "error-name", "Please enter your full name.");
+        if (val.length < 2) return setFieldState(nameInput, "error-name", "Name must be at least 2 characters.");
+        return setFieldState(nameInput, "error-name", "");
+    }
+
+    function validateEmail() {
+        const val = emailInput.value.trim();
+        if (!val) return setFieldState(emailInput, "error-email", "Please enter your email address.");
+        if (!emailRegex.test(val)) {
+            return setFieldState(emailInput, "error-email", "Enter a valid email format (e.g., name@domain.com).");
+        }
+        return setFieldState(emailInput, "error-email", "");
+    }
+
+    function validateSubject() {
+        const val = subjectInput.value.trim();
+        if (!val) return setFieldState(subjectInput, "error-subject", "Please enter a subject.");
+        return setFieldState(subjectInput, "error-subject", "");
+    }
+
+    function validateMessage() {
+        const val = messageInput.value.trim();
+        if (!val) return setFieldState(messageInput, "error-message", "Please write your message before sending.");
+        if (val.length < 10) return setFieldState(messageInput, "error-message", "Message should be at least 10 characters.");
+        return setFieldState(messageInput, "error-message", "");
+    }
+
+    // Live validation feedback as user types or leaves fields
+    nameInput.addEventListener("blur", validateName);
+    emailInput.addEventListener("blur", validateEmail);
+    subjectInput.addEventListener("blur", validateSubject);
+    messageInput.addEventListener("blur", validateMessage);
+
+    nameInput.addEventListener("input", () => { if (nameInput.classList.contains("invalid")) validateName(); });
+    emailInput.addEventListener("input", () => { if (emailInput.classList.contains("invalid")) validateEmail(); });
+    subjectInput.addEventListener("input", () => { if (subjectInput.classList.contains("invalid")) validateSubject(); });
+    messageInput.addEventListener("input", () => { if (messageInput.classList.contains("invalid")) validateMessage(); });
+
+    contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isSubjectValid = validateSubject();
+        const isMessageValid = validateMessage();
+
+        if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
+            showToast("Please fix the highlighted fields before continuing.");
+            return;
+        }
+
+        // Populate and open the confirmation summary modal
+        document.getElementById("preview-name").textContent = nameInput.value.trim();
+        document.getElementById("preview-email").textContent = emailInput.value.trim();
+        document.getElementById("preview-subject").textContent = subjectInput.value.trim();
+        document.getElementById("preview-message").textContent = messageInput.value.trim();
+
+        confirmModal.classList.add("open");
+    });
+
+    function closeConfirmModal() {
+        confirmModal.classList.remove("open");
+    }
+
+    closeConfirmBtn.addEventListener("click", closeConfirmModal);
+    editDetailsBtn.addEventListener("click", closeConfirmModal);
+
+    // Submit natively to FormSubmit once user confirms
+    confirmSendBtn.addEventListener("click", () => {
+        confirmSendBtn.disabled = true;
+        confirmSendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        contactForm.submit();
+    });
 }
 
 // Independent 4.5s Auto-Sliding Photo Carousels with Manual Controls

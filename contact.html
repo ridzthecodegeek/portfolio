@@ -129,14 +129,16 @@
                 </div>
             </div>
 
-            <!-- Validated Contact Form (Constraints + Feedback) -->
+            <!-- Validated Contact Form (Constraints + Confirmation) -->
             <div class="card">
                 <div class="card-icon"><i class="fas fa-envelope-open-text"></i></div>
                 <h3>Send a Direct Message</h3>
-                <p style="margin-bottom: 2rem;">All required fields are validated before submission to prevent input
-                    errors.</p>
+                <p style="margin-bottom: 2rem;">
+                    Please enter a valid email address and confirm your details
+                    on the next step so I can reply to you.
+                </p>
 
-                <form action="https://formsubmit.co/ridzythedev@gmail.com" method="POST">
+                <form id="contact-form" action="https://formsubmit.co/ridzythedev@gmail.com" method="POST" novalidate>
                     <!-- FormSubmit Settings -->
                     <input type="hidden" name="_subject" value="New Portfolio Message">
                     <input type="hidden" name="_captcha" value="false">
@@ -146,28 +148,37 @@
                     <div class="form-group">
                         <label for="name">Full Name</label>
                         <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                        <small class="field-error" id="error-name"></small>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
                         <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com"
                             required>
+                        <small class="field-error" id="error-email"></small>
                     </div>
 
                     <div class="form-group">
                         <label for="subject">Subject</label>
                         <input type="text" id="subject" name="subject" class="form-control"
                             placeholder="Internship / Project Inquiry" required>
+                        <small class="field-error" id="error-subject"></small>
                     </div>
 
                     <div class="form-group">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" class="form-control" rows="5" style="resize: vertical;"
                             placeholder="Write your message here..." required></textarea>
+                        <small class="field-error" id="error-message"></small>
                     </div>
 
+                    <p style="font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 1.4rem;">
+                        <i class="fas fa-info-circle" style="color: var(--accent); margin-right: 0.5rem;"></i>
+                        You will be asked to review and confirm your email and message before sending.
+                    </p>
+
                     <button type="submit" class="btn" style="width: 100%;">
-                        <i class="fas fa-paper-plane"></i> Send Message
+                        <i class="fas fa-paper-plane"></i> Review &amp; Send Message
                     </button>
                 </form>
             </div>
@@ -178,6 +189,52 @@
         <span>&copy; 2026 Ahmad Ridzuan Ahmad Faizol • FTMK, UTeM</span>
         <span>Page 6 of 6 • Contact &amp; CV</span>
     </footer>
+
+    <!-- Confirmation Modal Before Sending -->
+    <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-box" style="max-width: 54rem;">
+            <button type="button" class="modal-close" id="close-confirm-modal" aria-label="Close confirmation">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3 id="confirm-modal-title" style="font-size: 2.2rem; margin-bottom: 0.6rem;">Confirm Your Details</h3>
+            <p style="font-size: 1.45rem; color: var(--text-secondary); margin-bottom: 1.8rem;">
+                Please verify that your email address and message below are accurate before submitting.
+            </p>
+
+            <div
+                style="background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 1.2rem; padding: 1.6rem; display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 2.2rem; font-size: 1.45rem;">
+                <div>
+                    <span style="color: var(--text-secondary); display: block; font-size: 1.25rem;">Full Name</span>
+                    <strong id="preview-name" style="color: var(--text-primary);"></strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-secondary); display: block; font-size: 1.25rem;">Reply-To
+                        Email</span>
+                    <strong id="preview-email" style="color: var(--accent);"></strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-secondary); display: block; font-size: 1.25rem;">Subject</span>
+                    <strong id="preview-subject" style="color: var(--text-primary);"></strong>
+                </div>
+                <div>
+                    <span style="color: var(--text-secondary); display: block; font-size: 1.25rem;">Message</span>
+                    <p id="preview-message"
+                        style="color: var(--text-primary); white-space: pre-wrap; margin-top: 0.3rem; line-height: 1.5;">
+                    </p>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-outline" id="edit-details-btn">
+                    <i class="fas fa-edit"></i> Edit Details
+                </button>
+                <button type="button" class="btn" id="confirm-send-btn">
+                    <i class="fas fa-check"></i> Confirm &amp; Send
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

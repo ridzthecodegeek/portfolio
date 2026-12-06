@@ -78,25 +78,28 @@
 
                     <div style="display: flex; flex-direction: column; gap: 1.4rem;">
                         <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-elevated); padding: 1.2rem 1.6rem; border-radius: 1.2rem; border: 1px solid var(--border-color);">
-                            <div>
+                            style="display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; background: var(--bg-elevated); padding: 1.2rem 1.4rem; border-radius: 1.2rem; border: 1px solid var(--border-color);">
+                            <div style="min-width: 0; flex: 1;">
                                 <div style="font-size: 1.25rem; color: var(--text-secondary);">GitHub Handle</div>
-                                <div style="font-size: 1.5rem; font-weight: 600;">github.com/ridzthecodegeek</div>
+                                <div style="font-size: 1.5rem; font-weight: 600; overflow-wrap: anywhere;">
+                                    github.com/<wbr>ridzthecodegeek</div>
                             </div>
-                            <button class="filter-btn"
-                                onclick="copyText('https://github.com/ridzthecodegeek', 'GitHub URL')">
-                                <i class="fas fa-copy"></i> Copy
-                            </button>
+                            <a href="https://github.com/ridzthecodegeek" target="_blank" rel="noopener noreferrer"
+                                class="filter-btn" style="flex: 0 0 auto; min-width: 10.5rem; justify-content: center;">
+                                <i class="fas fa-external-link-alt"></i> Open
+                            </a>
                         </div>
 
                         <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-elevated); padding: 1.2rem 1.6rem; border-radius: 1.2rem; border: 1px solid var(--border-color);">
-                            <div>
+                            style="display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; background: var(--bg-elevated); padding: 1.2rem 1.4rem; border-radius: 1.2rem; border: 1px solid var(--border-color);">
+                            <div style="min-width: 0; flex: 1;">
                                 <div style="font-size: 1.25rem; color: var(--text-secondary);">LinkedIn Profile</div>
-                                <div style="font-size: 1.5rem; font-weight: 600;">Ahmad Ridzuan</div>
+                                <div style="font-size: 1.5rem; font-weight: 600; overflow-wrap: anywhere;">Ahmad Ridzuan
+                                </div>
                             </div>
                             <a href="https://www.linkedin.com/in/ahmad-ridzuan-157077333/" target="_blank"
-                                rel="noopener noreferrer" class="filter-btn">
+                                rel="noopener noreferrer" class="filter-btn"
+                                style="flex: 0 0 auto; min-width: 10.5rem; justify-content: center;">
                                 <i class="fas fa-external-link-alt"></i> Open
                             </a>
                         </div>

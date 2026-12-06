@@ -179,12 +179,6 @@ function copyText(text, label) {
     });
 }
 
-// Contact Form Validation, Confirmation Modal & Submission Feedback (contact.html)
-if (window.location.search.includes("submitted=true")) {
-    showToast("Message sent! Thank you for reaching out.");
-    window.history.replaceState({}, document.title, window.location.pathname);
-}
-
 const contactForm = document.getElementById("contact-form");
 if (contactForm) {
     const nameInput = document.getElementById("name");
@@ -283,11 +277,46 @@ if (contactForm) {
     closeConfirmBtn.addEventListener("click", closeConfirmModal);
     editDetailsBtn.addEventListener("click", closeConfirmModal);
 
-    // Submit natively to FormSubmit once user confirms
-    confirmSendBtn.addEventListener("click", () => {
+    // Submit via FormSubmit AJAX (stays on page, closes modal, resets form, shows toast)
+    confirmSendBtn.addEventListener("click", async () => {
         confirmSendBtn.disabled = true;
         confirmSendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        contactForm.submit();
+
+        const payload = {
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            subject: subjectInput.value.trim(),
+            message: messageInput.value.trim(),
+            _subject: "New Portfolio Message",
+            _captcha: "false"
+        };
+
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/ridzythedev@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error("Submission failed");
+            }
+
+            closeConfirmModal();
+            contactForm.reset();
+            [nameInput, emailInput, subjectInput, messageInput].forEach((input) => {
+                input.classList.remove("valid", "invalid");
+            });
+            showToast("Message sent! Thank you for reaching out.");
+        } catch (error) {
+            showToast("Could not send message. Please try again.");
+        } finally {
+            confirmSendBtn.disabled = false;
+            confirmSendBtn.innerHTML = '<i class="fas fa-check"></i> Confirm &amp; Send';
+        }
     });
 }
 

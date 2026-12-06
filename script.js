@@ -393,43 +393,47 @@ function printPortfolioSummary() {
             <meta charset="UTF-8">
             <title>Ahmad Ridzuan — Portfolio Summary</title>
             <style>
-                body { font-family: 'Segoe UI', Arial, sans-serif; color: #18181b; margin: 36px 44px; line-height: 1.5; }
-                header { border-bottom: 2px solid #b7764b; padding-bottom: 14px; margin-bottom: 18px; }
-                h1 { font-size: 24px; margin: 0 0 4px; }
-                .sub { color: #b7764b; font-weight: 600; font-size: 14px; }
-                .meta { font-size: 12.5px; color: #52525b; margin-top: 6px; }
-                h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: #b7764b; border-bottom: 1px solid #e4e4e7; padding-bottom: 4px; margin: 18px 0 10px; }
-                .item { margin-bottom: 10px; font-size: 13px; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; color: #18181b; margin: 32px 40px; line-height: 1.45; }
+                header { border-bottom: 2px solid #b7764b; padding-bottom: 12px; margin-bottom: 14px; }
+                h1 { font-size: 23px; margin: 0 0 4px; }
+                .sub { color: #b7764b; font-weight: 600; font-size: 13.5px; }
+                .meta { font-size: 12px; color: #52525b; margin-top: 5px; }
+                h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; color: #b7764b; border-bottom: 1px solid #e4e4e7; padding-bottom: 3px; margin: 14px 0 8px; }
+                .item { margin-bottom: 7px; font-size: 12.5px; }
                 .item strong { color: #09090b; }
-                ul { margin: 6px 0 0 18px; padding: 0; font-size: 13px; }
-                li { margin-bottom: 5px; }
-                @media print { body { margin: 20px 28px; } }
+                ul { margin: 4px 0 0 18px; padding: 0; font-size: 12.5px; }
+                li { margin-bottom: 4px; }
+                @media print { body { margin: 16px 24px; } }
             </style>
         </head>
         <body>
             <header>
                 <h1>Ahmad Ridzuan Ahmad Faizol</h1>
-                <div class="sub">Bachelor of Computer Science (Interactive Media) • FTMK, UTeM</div>
-                <div class="meta">Universiti Teknikal Malaysia Melaka (UTeM) • GitHub: github.com/ridzythedev</div>
+                <div class="sub">Bachelor of Computer Science (Software Development) • FTMK, UTeM</div>
+                <div class="meta">Email: ridzythedev@gmail.com • LinkedIn: linkedin.com/in/ahmad-ridzuan-157077333 • GitHub: github.com/ridzthecodegeek</div>
             </header>
 
-            <h2>Education & Academic Distinctions</h2>
-            <div class="item"><strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> (2024 – Present) — B.Sc. in Computer Science (FTMK). Recipient of the <strong>FTMK Dean's Award</strong>.</div>
-            <div class="item"><strong>Kolej Matrikulasi Melaka (KMM)</strong> (2023 – 2024) — Science & Computing Stream. <strong>Gold Award</strong> at IIICE 2023 (Solar Cooker Innovation).</div>
+            <h2>Education &amp; Academic Distinctions</h2>
+            <div class="item"><strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong> (2024 – Present) — B.Sc. in Computer Science (Software Development), FTMK. Recipient of the <strong>FTMK Dean's Award (Semester: 1 and 2)</strong>.</div>
+            <div class="item"><strong>Kolej Matrikulasi Melaka (KMM)</strong> (2023 – 2024) — Science &amp; Computing Stream. <strong>Gold Award</strong> at IICE 2023 (Solar Cooker Innovation).</div>
             <div class="item"><strong>SMK Putra Perdana</strong> — <strong>SPM 9As</strong> • Ketua Pengawas (Head Prefect) • Ikon Digital SMKPP.</div>
 
-            <h2>Selected Projects & Competitions</h2>
+            <h2>Software Projects</h2>
             <ul>
-                <li><strong>SkillBridge AI Platform (Workshop II):</strong> Full-stack student micro-internship & career milestone system built with Next.js 16, TypeScript, Tailwind CSS, and Supabase PostgreSQL (RLS).</li>
-                <li><strong>AI Data Olympiad 2024 (Champion — RM 300):</strong> 1st Place winner at RECAP, FTMK UTeM.</li>
-                <li><strong>MDIT x DOSM Datathon 2025:</strong> Interactive Power BI dashboard analyzing Malaysian graduate employability & labour market trends (2010–2025) under SDG 8.</li>
-                <li><strong>Hackathon Battle of Coders & DevLeague 2026:</strong> Rapid software prototyping and product pitching in 48-hour and industry-sponsored tech challenges.</li>
+                <li><strong>SkillBridge AI Platform (Workshop II):</strong> Full-stack student micro-internship &amp; career milestone system built with Next.js 16, TypeScript, Tailwind CSS, and Supabase PostgreSQL (RLS).</li>
                 <li><strong>Campus Court Booking App:</strong> HCI-driven mobile reservation prototype designed in Kotlin and Figma with real-time slot conflict prevention.</li>
             </ul>
 
-            <h2>Technical Skills & Leadership</h2>
-            <div class="item"><strong>Web & Database:</strong> Next.js, React, TypeScript, HTML5, CSS3, JavaScript, Supabase, PostgreSQL, SQL</div>
-            <div class="item"><strong>Mobile, Design & Analytics:</strong> Kotlin, Android Studio, Figma (UI/UX & HCI), Power BI, Python 3, Git/GitHub</div>
+            <h2>Competitions &amp; Hackathons</h2>
+            <ul>
+                <li><strong>AI Data Olympiad 2024 (Champion — RM 300):</strong> 1st Place winner at RECAP, FTMK UTeM.</li>
+                <li><strong>MDIT x DOSM Datathon 2025:</strong> Interactive Power BI dashboard analyzing Malaysian graduate employability &amp; labour market trends (2010–2025) under SDG 8.</li>
+                <li><strong>Hackathon Battle of Coders &amp; DevLeague 2026:</strong> Rapid software prototyping and product pitching in 48-hour and industry-sponsored tech challenges.</li>
+            </ul>
+
+            <h2>Technical Skills &amp; Leadership</h2>
+            <div class="item"><strong>Languages &amp; Databases:</strong> C++, Java, Python 3, TypeScript, JavaScript, Oracle SQL, PostgreSQL, Supabase</div>
+            <div class="item"><strong>Web, Mobile &amp; Tools:</strong> Next.js, React, Tailwind CSS, Kotlin, Android Studio, Figma (UI/UX &amp; HCI), Linux, Power BI, Git/GitHub</div>
             <div class="item"><strong>Leadership:</strong> Setiausaha (Club Secretary), Persatuan Seni Silat Gayung Fatani (PSGFM) UTeM (2025/2026)</div>
         </body>
         </html>

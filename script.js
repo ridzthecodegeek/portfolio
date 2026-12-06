@@ -179,14 +179,10 @@ function copyText(text, label) {
     });
 }
 
-const contactForm = document.getElementById("contact-form");
-if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("sender-name").value.trim();
-        showToast(`Thank you, ${name}! Your message has been recorded.`);
-        contactForm.reset();
-    });
+// Show confirmation toast after FormSubmit redirects back to contact.html
+if (window.location.search.includes("submitted=true")) {
+    showToast("Message sent! Thank you for reaching out.");
+    window.history.replaceState({}, document.title, window.location.pathname);
 }
 
 // Independent 4.5s Auto-Sliding Photo Carousels with Manual Controls

@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>Ridzuan | Contact &amp; Recruiter Hub</title>
+    <link rel="icon" type="image/jpeg" href="images/icon.jpg">
+    <title>Ahmad Ridzuan | My Portfolio</title>
 </head>
 
 <body>
@@ -136,29 +137,30 @@
                     <!-- FormSubmit Settings -->
                     <input type="hidden" name="_subject" value="New Portfolio Message">
                     <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://ridzthecodegeek.github.io/portfolio/contact.html">
+                    <input type="hidden" name="_next"
+                        value="https://ridzthecodegeek.github.io/portfolio/contact.html?submitted=true">
 
-                    <!-- Ensure every input/textarea in your form has a name="..." attribute -->
                     <div class="form-group">
                         <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Internship / Project Inquiry"
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com"
                             required>
                     </div>
 
                     <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-control"
+                            placeholder="Internship / Project Inquiry" required>
+                    </div>
+
+                    <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..."
-                            required></textarea>
+                        <textarea id="message" name="message" class="form-control" rows="5" style="resize: vertical;"
+                            placeholder="Write your message here..." required></textarea>
                     </div>
 
                     <button type="submit" class="btn" style="width: 100%;">
